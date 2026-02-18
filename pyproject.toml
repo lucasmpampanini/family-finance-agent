@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "family-finance-agent"
+version = "0.1.0"
+description = "Agente em camadas para Telegram + Agno + API financeira local"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "agno>=1.2.0",
+  "httpx>=0.27.0",
+  "openai>=1.0.0",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.4.0",
+  "python-telegram-bot>=21.6",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.6.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
